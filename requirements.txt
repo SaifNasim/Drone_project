@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+opencv-python
+ultralytics
+numpy
+pandas
+filterpy
+scikit-learn
+lap
+jinja2

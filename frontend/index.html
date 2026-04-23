@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Drone Traffic Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Drone Traffic Analyzer</h1>
+
+    <div class="card">
+      <h2>Step 1: Upload Video</h2>
+      <input type="file" id="videoInput" accept="video/mp4" />
+      <button id="uploadBtn">Upload</button>
+      <p id="uploadStatus"></p>
+    </div>
+
+    <div class="card">
+      <h2>Step 2: Process Uploaded Video</h2>
+      <button id="processBtn">Process</button>
+      <p id="processStatus"></p>
+    </div>
+
+    <div class="card hidden" id="resultsSection">
+      <h2>Processed Video</h2>
+      <video id="processedVideo" controls width="100%"></video>
+      <br /><br />
+      <a id="downloadReport" class="download-btn" href="#" download>Download CSV Report</a>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
