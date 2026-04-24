@@ -8,6 +8,8 @@ async function uploadVideo() {
   const file = document.getElementById("videoInput").files[0];
   const uploadStatus = document.getElementById("uploadStatus");
   const processStatus = document.getElementById("processStatus");
+  const uploadButton = document.getElementById("uploadBtn");
+  const processButton = document.getElementById("processBtn");
 
   uploadStatus.innerText = "";
   processStatus.innerText = "";
@@ -27,6 +29,8 @@ async function uploadVideo() {
 
   try {
     uploadStatus.innerText = "Uploading...";
+    uploadButton.disabled = true;
+    processButton.disabled = true;
 
     const response = await fetch(`${API}/upload-video`, {
       method: "POST",
@@ -42,18 +46,27 @@ async function uploadVideo() {
 
     currentJobId = data.job_id;
     uploadStatus.innerText = `Uploaded successfully. Job ID: ${currentJobId}`;
+    processStatus.innerText = "Ready to process the uploaded file.";
+    processButton.disabled = false;
   } catch (error) {
     uploadStatus.innerText = "Could not connect to server.";
+  } finally {
+    uploadButton.disabled = false;
   }
 }
 
 async function processVideo() {
   const processStatus = document.getElementById("processStatus");
   const resultsSection = document.getElementById("resultsSection");
-  const vehicleCount = document.getElementById("vehicleCount");
+  const approximateVehicleCount = document.getElementById("approximateVehicleCount");
+  const crossedVehicleCount = document.getElementById("crossedVehicleCount");
+  const crossedDownCount = document.getElementById("crossedDownCount");
+  const crossedUpCount = document.getElementById("crossedUpCount");
   const processingTime = document.getElementById("processingTime");
+  const frameCount = document.getElementById("frameCount");
   const processedVideo = document.getElementById("processedVideo");
   const downloadReport = document.getElementById("downloadReport");
+  const processButton = document.getElementById("processBtn");
 
   processStatus.innerText = "";
 
@@ -64,6 +77,7 @@ async function processVideo() {
 
   try {
     processStatus.innerText = "Processing...";
+    processButton.disabled = true;
 
     const response = await fetch(`${API}/process-video/${currentJobId}`, {
       method: "POST"
@@ -77,10 +91,18 @@ async function processVideo() {
     }
 
     const details = data.details || {};
-    const totalVehicles =
-      data.total_vehicles ?? details.total_vehicles ?? 0;
+    const approximateVehicles =
+      data.approximate_vehicles ?? details.approximate_vehicles ?? 0;
+    const crossedVehicles =
+      data.crossed_vehicles ?? details.crossed_vehicles ?? 0;
+    const crossedDownVehicles =
+      data.crossed_down_vehicles ?? details.crossed_down_vehicles ?? 0;
+    const crossedUpVehicles =
+      data.crossed_up_vehicles ?? details.crossed_up_vehicles ?? 0;
     const duration =
       data.processing_time_seconds ?? details.processing_time_seconds ?? 0;
+    const framesProcessed =
+      data.frames_processed ?? details.frames_processed ?? 0;
 
     processStatus.innerText = "Processing complete.";
 
@@ -95,13 +117,27 @@ async function processVideo() {
     processedVideo.src = `${API}${data.output_video}?t=${Date.now()}`;
     processedVideo.load();
     downloadReport.href = `${API}${data.report_file}`;
-    if (vehicleCount) {
-      vehicleCount.innerText = totalVehicles;
+    if (approximateVehicleCount) {
+      approximateVehicleCount.innerText = approximateVehicles;
+    }
+    if (crossedVehicleCount) {
+      crossedVehicleCount.innerText = crossedVehicles;
+    }
+    if (crossedDownCount) {
+      crossedDownCount.innerText = crossedDownVehicles;
+    }
+    if (crossedUpCount) {
+      crossedUpCount.innerText = crossedUpVehicles;
     }
     if (processingTime) {
       processingTime.innerText = `${duration} sec`;
     }
+    if (frameCount) {
+      frameCount.innerText = framesProcessed;
+    }
   } catch (error) {
     processStatus.innerText = "Could not connect to server.";
+  } finally {
+    processButton.disabled = false;
   }
 }

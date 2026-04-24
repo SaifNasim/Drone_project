@@ -2,14 +2,19 @@ from ultralytics import YOLO
 
 model = YOLO("yolov8n.pt")  # lightweight & fast
 
-VEHICLE_CLASSES = [2, 3, 5, 7]
-# car=2, motorcycle=3, bus=5, truck=7 (COCO)
+VEHICLE_CLASSES = [1, 2, 3, 4, 5, 6, 7, 8]
+# bicycle=1, car=2, motorcycle=3, airplane=4,
+# bus=5, train=6, truck=7, boat=8 (COCO)
 
 CLASS_NAMES = {
+    1: "bicycle",
     2: "car",
     3: "motorcycle",
+    4: "airplane",
     5: "bus",
+    6: "train",
     7: "truck",
+    8: "boat",
 }
 
 def detect(frame):

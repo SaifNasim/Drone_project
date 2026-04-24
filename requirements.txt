@@ -9,3 +9,4 @@ filterpy
 scikit-learn
 lap
 jinja2
+PySide6

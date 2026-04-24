@@ -42,8 +42,38 @@ button:hover {
   opacity: 0.9;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .hidden {
   display: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: #eef4ff;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.helper-text {
+  color: #4b5563;
+  margin-bottom: 16px;
 }
 
 .download-btn {

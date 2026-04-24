@@ -41,13 +41,23 @@ def process_uploaded_video(job_id: str):
     if not os.path.exists(upload_path):
         return JSONResponse(status_code=404, content={"error": "Uploaded file not found"})
 
-    result = process_video(job_id, upload_path)
+    try:
+        result = process_video(job_id, upload_path)
+    except Exception as exc:
+        return JSONResponse(status_code=500, content={"error": str(exc)})
 
     return {
         "message": "Processing complete",
         "job_id": job_id,
         "output_video": f"/outputs/{job_id}.mp4",
         "report_file": f"/reports/{job_id}.csv",
+        "approximate_vehicles": result["approximate_vehicles"],
+        "crossed_down_vehicles": result["crossed_down_vehicles"],
+        "crossed_up_vehicles": result["crossed_up_vehicles"],
+        "crossed_vehicles": result["crossed_vehicles"],
+        "vehicle_type_breakdown": result["vehicle_type_breakdown"],
+        "processing_time_seconds": result["processing_time_seconds"],
+        "frames_processed": result["frames_processed"],
         "details": result
     }
 

@@ -25,6 +25,35 @@
 
     <div class="card hidden" id="resultsSection">
       <h2>Processed Video</h2>
+      <div class="stats">
+        <div class="stat-box">
+          <span id="approximateVehicleCount">0</span>
+          <p>Approximate Vehicles</p>
+        </div>
+        <div class="stat-box">
+          <span id="crossedVehicleCount">0</span>
+          <p>Crossed Vehicles</p>
+        </div>
+        <div class="stat-box">
+          <span id="crossedDownCount">0</span>
+          <p>Crossed Down</p>
+        </div>
+        <div class="stat-box">
+          <span id="crossedUpCount">0</span>
+          <p>Crossed Up</p>
+        </div>
+        <div class="stat-box">
+          <span id="processingTime">0 sec</span>
+          <p>Processing Time</p>
+        </div>
+        <div class="stat-box">
+          <span id="frameCount">0</span>
+          <p>Frames Processed</p>
+        </div>
+      </div>
+      <p class="helper-text">
+        Approximate vehicles are the unique tracked vehicles seen in the scene. Crossed vehicles are split into downward and upward crossings.
+      </p>
       <video id="processedVideo" controls width="100%"></video>
       <br /><br />
       <a id="downloadReport" class="download-btn" href="#" download>Download CSV Report</a>
