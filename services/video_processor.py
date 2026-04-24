@@ -42,8 +42,9 @@ def process_video(job_id, video_path):
     output_path = os.path.join(OUTPUT_DIR, f"{job_id}.mp4")
     out, codec = _create_video_writer(output_path, fps, (width, height))
 
+    line_y = height // 2
     tracker = SimpleTracker()
-    counter = VehicleCounter(line_y=height // 2)
+    counter = VehicleCounter(line_y=line_y)
 
     records = []
     frame_id = 0
@@ -55,18 +56,26 @@ def process_video(job_id, video_path):
             break
 
         detections = detect(frame)
-        objects = tracker.update(detections)
-        total = counter.update(objects)
+        tracks = tracker.update(detections)
+        total = counter.update(tracks)
 
-        for det in detections:
-            x1, y1, x2, y2 = det["bbox"]
-            label = f'{det["class_name"]} {det["confidence"]:.2f}'
+        for track in tracks:
+            if track["missed_frames"] > 0:
+                continue
+
+            x1, y1, x2, y2 = track["bbox"]
+            cx, cy = track["center"]
+            label = (
+                f'ID {track["id"]} '
+                f'{track["class_name"]} '
+                f'{track["confidence"]:.2f}'
+            )
 
             cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 200, 0), 2)
             cv2.rectangle(
                 frame,
                 (x1, max(y1 - 25, 0)),
-                (x1 + 180, y1),
+                (x1 + 220, y1),
                 (255, 200, 0),
                 -1,
             )
@@ -80,11 +89,10 @@ def process_video(job_id, video_path):
                 2,
             )
 
-        for obj_id, (cx, cy) in objects.items():
             cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
             cv2.putText(
                 frame,
-                str(obj_id),
+                str(track["id"]),
                 (cx, cy - 10),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.5,
@@ -92,7 +100,21 @@ def process_video(job_id, video_path):
                 2,
             )
 
-        cv2.line(frame, (0, height // 2), (width, height // 2), (0, 0, 255), 2)
+        cv2.line(frame, (0, line_y), (width, line_y), (0, 0, 255), 2)
+        cv2.line(
+            frame,
+            (0, line_y - counter.band_height),
+            (width, line_y - counter.band_height),
+            (60, 60, 255),
+            1,
+        )
+        cv2.line(
+            frame,
+            (0, line_y + counter.band_height),
+            (width, line_y + counter.band_height),
+            (60, 60, 255),
+            1,
+        )
         cv2.putText(
             frame,
             f"Vehicles: {total}",
